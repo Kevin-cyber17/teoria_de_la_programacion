@@ -5,13 +5,9 @@ public class numeros {
     public static void main(String[] args) {
         Scanner sc = new Scanner(System.in).useLocale(Locale.US);
         String entrada, nortesur, esteoeste;
-        double x, y, radio, Angulorad, Angulogrados = 0.0f;
+        float x, y, radio, Angulorad = 0.0f, Angulogrados = 0.0f;
 
         // Proceso
-        /*
-         * System.out.println("Ingrese las coordenadas con el formato (x,y) ");
-         * System.out.println("Presione s para salir del programa ");
-         */
         while (true) {
             System.out.println("Ingrese las coordenadas (x, y ) o salir ");
             entrada = sc.next(); // Lee la entrada como texto
@@ -30,14 +26,14 @@ public class numeros {
                 break;
             }
             // Leer (x,y);
-            x = Double.parseDouble(entrada);
-            y = sc.nextDouble();
+            x = (float) Float.parseFloat(entrada);
+            y = sc.nextFloat();
             // Calcular el radio
-            radio = Math.sqrt((x * x) + (y * y));
+            radio = (float) Math.sqrt((x * x) + (y * y));
             // Calcular el angulo sacando el resultado en radianes y luego convertirlo a
             // grados
-            Angulorad = Math.atan2(Math.abs(x), Math.abs(y));
-            Angulogrados = Angulorad * (180 / Math.PI);
+            Angulorad = (float) Math.atan2(Math.abs(x), Math.abs(y));
+            Angulogrados = (float) (Angulorad * (180 / Math.PI));
             // El rumbo de las coordenadas
             nortesur = "N";
             if (y < 0) {
